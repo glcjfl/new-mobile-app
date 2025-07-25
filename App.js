@@ -608,7 +608,18 @@ function VnKrAllProductListScreen({ navigation }) {
         <Text style={styles.allProductHeaderTitle}>전체 제품리스트</Text>
       </View>
       {/* 검색창 */}
-      <View style={{ flexDirection: 'row', alignItems: 'center', position: 'relative', marginHorizontal: 16, backgroundColor: '#F6FAF7', paddingTop: 18, paddingBottom: 8, borderRadius: 10 }}>
+      <View
+        style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          position: 'relative',
+          marginHorizontal: 16,
+          backgroundColor: '#F6FAF7',
+          paddingTop: 18,
+          paddingBottom: 8,
+          borderRadius: 10,
+        }}
+      >
         <FontAwesome5 name="search" size={18} color={search.length > 0 ? '#006241' : '#A0AEC0'} style={{ position: 'absolute', left: 16, zIndex: 1 }} />
         <TextInput
           style={{ flex: 1, backgroundColor: '#fff', borderRadius: 999, paddingLeft: 40, paddingRight: 16, height: 46, fontSize: 16, color: '#222', borderWidth: 2, borderColor: search.length > 0 ? '#006241' : 'transparent', shadowColor: '#006241', shadowOpacity: search.length > 0 ? 0.08 : 0, shadowRadius: 6, elevation: search.length > 0 ? 2 : 0 }}
