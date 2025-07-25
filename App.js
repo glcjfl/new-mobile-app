@@ -773,6 +773,7 @@ function VnKrTabs() {
 // 하단 탭 네비게이터 (한국→베트남)
 function KrVnTabs() {
   const insets = useSafeAreaInsets();
+  const navigation = useNavigation();
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
@@ -795,8 +796,26 @@ function KrVnTabs() {
         tabBarLabelStyle: { fontSize: 11, marginBottom: 4 },
       })}
     >
-      <Tab.Screen name="여행필수품" children={() => <MiddleContentKrVn />} />
-      <Tab.Screen name="선물추천" children={() => <MiddleContentKrVn />} />
+      <Tab.Screen
+        name="여행필수품"
+        children={() => <MiddleContentKrVn />}
+        listeners={{
+          tabPress: e => {
+            e.preventDefault();
+            navigation.navigate('여행필수품');
+          },
+        }}
+      />
+      <Tab.Screen
+        name="선물추천"
+        children={() => <MiddleContentKrVn />}
+        listeners={{
+          tabPress: e => {
+            e.preventDefault();
+            navigation.navigate('선물추천');
+          },
+        }}
+      />
     </Tab.Navigator>
   );
 }
