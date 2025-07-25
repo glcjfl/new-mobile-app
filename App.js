@@ -676,7 +676,6 @@ function VnKrTabs() {
 
 // 하단 탭 네비게이터 (한국→베트남)
 function KrVnTabs() {
-  const insets = useSafeAreaInsets();
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
@@ -687,24 +686,20 @@ function KrVnTabs() {
           backgroundColor: Colors.white,
           borderTopWidth: 0.5,
           borderTopColor: '#eee',
-          height: 60 + insets.bottom,
-          paddingBottom: insets.bottom > 0 ? insets.bottom : 8,
+          height: 60,
+          paddingBottom: 8,
         },
         tabBarIcon: ({ color, size }) => {
           let iconName;
-          if (route.name === '뷰티') iconName = 'spa';
-          else if (route.name === '패션') iconName = 'tshirt';
-          else if (route.name === '여행용품') iconName = 'suitcase-rolling';
-          else if (route.name === '기타') iconName = 'gift';
+          if (route.name === '여행필수품') iconName = 'suitcase-rolling';
+          else if (route.name === '선물추천') iconName = 'gift';
           return <FontAwesome5 name={iconName} size={20} color={color} />;
         },
         tabBarLabelStyle: { fontSize: 11, marginBottom: 4 },
       })}
     >
-      <Tab.Screen name="뷰티" children={() => <CategoryListScreen data={beautyTop10} direction="krvn" />} />
-      <Tab.Screen name="패션" children={() => <CategoryListScreen data={fashionTop10} direction="krvn" />} />
-      <Tab.Screen name="여행용품" children={() => <CategoryListScreen data={otherTop10} direction="krvn" />} />
-      <Tab.Screen name="기타" children={() => <CategoryListScreen data={otherTop10} direction="krvn" />} />
+      <Tab.Screen name="여행필수품" children={() => <MiddleContentKrVn />} />
+      <Tab.Screen name="선물추천" children={() => <MiddleContentKrVn />} />
     </Tab.Navigator>
   );
 }
