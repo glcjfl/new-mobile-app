@@ -347,9 +347,9 @@ function CategoryListScreen({ data, direction }) {
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 16 }} contentContainerStyle={{ paddingHorizontal: 12 }}>
             {/* 여행 필수품 카드 */}
             <TouchableOpacity
+              onPress={() => navigation.navigate('상품목록', { themeName: '여행 필수품' })}
               style={{ width: 160, height: 120, backgroundColor: '#fff', borderRadius: 16, marginRight: 14, alignItems: 'center', justifyContent: 'center', shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.08, shadowRadius: 6, elevation: 3 }}
               activeOpacity={0.85}
-              onPress={() => navigation.navigate('상품목록', { themeName: '여행 필수품' })}
             >
               <FontAwesome5 name="suitcase-rolling" size={32} color="#006241" style={{ marginBottom: 10 }} />
               <Text style={{ fontWeight: 'bold', fontSize: 16, color: '#006241', marginBottom: 4 }}>여행 필수품</Text>
