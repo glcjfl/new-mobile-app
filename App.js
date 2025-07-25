@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { TouchableOpacity, Text, StyleSheet, View, FlatList, Image, TextInput, ScrollView, Platform, ActionSheetIOS } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
@@ -764,6 +763,7 @@ function VnKrTabs() {
 
 // 하단 탭 네비게이터 (한국→베트남)
 function KrVnTabs() {
+  const insets = useSafeAreaInsets();
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
@@ -774,8 +774,8 @@ function KrVnTabs() {
           backgroundColor: Colors.white,
           borderTopWidth: 0.5,
           borderTopColor: '#eee',
-          height: 60,
-          paddingBottom: 8,
+          height: 60 + insets.bottom,
+          paddingBottom: insets.bottom > 0 ? insets.bottom : 8,
         },
         tabBarIcon: ({ color, size }) => {
           let iconName;
