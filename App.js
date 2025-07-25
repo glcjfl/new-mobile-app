@@ -863,7 +863,6 @@ const CustomHeader = ({ navigation }) => {
 function TravelEssentialsPage({ navigation }) {
   return (
     <View style={{ flex: 1, backgroundColor: '#F6FAF7' }}>
-      <CustomHeader navigation={navigation} />
       {/* 중단 공백 */}
       <View style={{ flex: 1 }} />
     </View>
@@ -874,7 +873,6 @@ function TravelEssentialsPage({ navigation }) {
 function GiftRecommendationPage({ navigation }) {
   return (
     <View style={{ flex: 1, backgroundColor: '#F6FAF7' }}>
-      <CustomHeader navigation={navigation} />
       {/* 중단 공백 */}
       <View style={{ flex: 1 }} />
     </View>
