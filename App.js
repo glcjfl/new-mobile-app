@@ -840,6 +840,28 @@ const CustomHeader = ({ navigation }) => {
   );
 };
 
+// 여행필수품 독립 페이지
+function TravelEssentialsPage({ navigation }) {
+  return (
+    <View style={{ flex: 1, backgroundColor: '#F6FAF7' }}>
+      <CustomHeader navigation={navigation} />
+      {/* 중단 공백 */}
+      <View style={{ flex: 1 }} />
+    </View>
+  );
+}
+
+// 선물추천 독립 페이지
+function GiftRecommendationPage({ navigation }) {
+  return (
+    <View style={{ flex: 1, backgroundColor: '#F6FAF7' }}>
+      <CustomHeader navigation={navigation} />
+      {/* 중단 공백 */}
+      <View style={{ flex: 1 }} />
+    </View>
+  );
+}
+
 export default function App() {
   // 베트남→한국 전체 리스트용 데이터 합치기
   const vnkrAllData = [
@@ -855,13 +877,15 @@ export default function App() {
       <Stack.Navigator 
         initialRouteName="Home"
         screenOptions={({ navigation }) => ({
-          header: () => <CustomHeader navigation={navigation} />,
+          header: () => <CustomHeader navigation={navigation} />, // 공용 헤더
         })}
       >
         <Stack.Screen name="Home" component={HomeScreen} />
         <Stack.Screen name="베트남→한국" component={VnKrTabs} />
         <Stack.Screen name="전체제품리스트" component={VnKrAllProductListScreen} options={{ title: '전체 제품리스트' }} />
         <Stack.Screen name="한국→베트남" component={KrVnTabs} />
+        <Stack.Screen name="여행필수품" component={TravelEssentialsPage} options={{ title: '여행필수품' }} />
+        <Stack.Screen name="선물추천" component={GiftRecommendationPage} options={{ title: '선물추천' }} />
         <Stack.Screen name="상품상세" component={ProductDetailScreen} options={{ headerShown: false }} />
         <Stack.Screen name="상품정보등록" component={ProductRegisterScreen} options={{ title: '상품 정보 등록' }} />
         <Stack.Screen name="상품목록" component={VnKrAllProductListScreen} options={{ headerShown: false }} />
