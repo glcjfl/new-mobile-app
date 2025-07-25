@@ -635,6 +635,94 @@ function VnKrAllProductListScreen({ navigation }) {
   );
 }
 
+// MiddleContentKrVn: 한국→베트남 탭 메인 콘텐츠 (검색창, 여행준비 필수품, 선물추천)
+function MiddleContentKrVn() {
+  const navigation = useNavigation();
+  const [search, setSearch] = React.useState('');
+  const [isFocused, setIsFocused] = React.useState(false);
+  const travelEssentials = [
+    { id: '1', name: '강력 자외선 차단 선크림', price: '12,000원', imageUrl: 'https://placehold.co/300x300/E2F0CB/87A96B?text=선크림' },
+    { id: '2', name: '휴대용 모기기피제', price: '8,500원', imageUrl: 'https://placehold.co/300x300/D4E2D4/4F6F52?text=모기기피제' },
+    { id: '3', name: '여행용 만능 멀티탭', price: '15,000원', imageUrl: 'https://placehold.co/300x300/C3E2C2/5E8C61?text=여행용+멀티탭' },
+    { id: '4', name: '푹신한 메모리폼 목베개', price: '18,000원', imageUrl: 'https://placehold.co/300x300/F0EBE3/7D7463?text=목베개' },
+  ];
+  const giftIdeas = [
+    { id: '1', name: '천연 소가죽 수제 지갑', price: '35,000원', imageUrl: 'https://placehold.co/300x300/EAD9D5/5C4B51?text=수제+가죽지갑' },
+    { id: '2', name: '12가지맛 마카롱 세트', price: '22,000원', imageUrl: 'https://placehold.co/300x300/FAD2E1/9D8189?text=마카롱+세트' },
+    { id: '3', name: '숲속향 천연 디퓨저', price: '25,000원', imageUrl: 'https://placehold.co/300x300/D1E8E2/4A6C6F?text=디퓨저' },
+    { id: '4', name: '보습가득 핸드크림 세트', price: '19,900원', imageUrl: 'https://placehold.co/300x300/FFF2CC/D6B85A?text=핸드크림' },
+  ];
+  return (
+    <ScrollView style={{ flex: 1, backgroundColor: '#F6FAF7' }} contentContainerStyle={{ paddingBottom: 32 }} showsVerticalScrollIndicator={false}>
+      {/* 검색창 */}
+      <View style={{ flexDirection: 'row', alignItems: 'center', position: 'relative', marginHorizontal: 16, backgroundColor: '#F6FAF7', paddingTop: 18, paddingBottom: 8, borderRadius: 10 }}>
+        <FontAwesome5 name="search" size={18} color={isFocused ? '#006241' : '#A0AEC0'} style={{ position: 'absolute', left: 16, zIndex: 1 }} />
+        <TextInput
+          style={{ flex: 1, backgroundColor: '#fff', borderRadius: 999, paddingLeft: 40, paddingRight: 16, height: 46, fontSize: 16, color: '#222', borderWidth: 2, borderColor: isFocused ? '#006241' : 'transparent', shadowColor: '#006241', shadowOpacity: isFocused ? 0.08 : 0, shadowRadius: 6, elevation: isFocused ? 2 : 0 }}
+          placeholder="어떤 상품을 찾으시나요?"
+          placeholderTextColor="#A0AEC0"
+          value={search}
+          onChangeText={setSearch}
+          onFocus={() => setIsFocused(true)}
+          onBlur={() => setIsFocused(false)}
+        />
+      </View>
+      {/* 여행준비 필수품 */}
+      <View style={{ marginTop: 28 }}>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#006241', marginBottom: 4, marginLeft: 8, letterSpacing: -0.5 }}>베트남 여행준비 필수품 🇻🇳</Text>
+        <Text style={{ color: '#6B7280', fontSize: 15, marginBottom: 18, marginLeft: 8, fontWeight: '500' }}>미리 준비해서 내상없는 여행하세요!</Text>
+        <FlatList
+          data={travelEssentials}
+          keyExtractor={item => item.id}
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={{ gap: 20, paddingHorizontal: 12 }}
+          renderItem={({ item }) => (
+            <TouchableOpacity
+              onPress={() => navigation.navigate('상품목록', { themeName: '여행 필수품' })}
+              style={{ width: 170, backgroundColor: '#fff', borderRadius: 22, shadowColor: '#006241', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.10, shadowRadius: 10, elevation: 4, marginBottom: 2, marginTop: 2, marginRight: 0, overflow: 'hidden', alignItems: 'center', paddingBottom: 14 }}
+              activeOpacity={0.85}
+            >
+              <View style={{ width: 170, height: 110, borderTopLeftRadius: 22, borderTopRightRadius: 22, overflow: 'hidden' }}>
+                <Image source={{ uri: item.imageUrl }} style={{ width: 170, height: 110, resizeMode: 'cover' }} />
+                <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 36, backgroundColor: 'rgba(0,98,65,0.13)' }} />
+              </View>
+              <Text style={{ fontSize: 16, fontWeight: '700', color: '#222', marginTop: 14, marginBottom: 2, textAlign: 'center', letterSpacing: -0.5 }} numberOfLines={1}>{item.name}</Text>
+              <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#006241', marginTop: 2, textAlign: 'center' }}>{item.price}</Text>
+            </TouchableOpacity>
+          )}
+        />
+      </View>
+      {/* 선물 추천 */}
+      <View style={{ marginTop: 44 }}>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#006241', marginBottom: 4, marginLeft: 8, letterSpacing: -0.5 }}>고마운 분이나 연인을 위한 선물 💝</Text>
+        <Text style={{ color: '#6B7280', fontSize: 15, marginBottom: 18, marginLeft: 8, fontWeight: '500' }}>베트남 갈때 생각나는 분을 위한 선물 꼭 챙겨가세요</Text>
+        <FlatList
+          data={giftIdeas}
+          keyExtractor={item => item.id}
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={{ gap: 20, paddingHorizontal: 12 }}
+          renderItem={({ item }) => (
+            <TouchableOpacity
+              onPress={() => navigation.navigate('상품목록', { themeName: '센스있는 K-선물' })}
+              style={{ width: 170, backgroundColor: '#fff', borderRadius: 22, shadowColor: '#006241', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.10, shadowRadius: 10, elevation: 4, marginBottom: 2, marginTop: 2, marginRight: 0, overflow: 'hidden', alignItems: 'center', paddingBottom: 14 }}
+              activeOpacity={0.85}
+            >
+              <View style={{ width: 170, height: 110, borderTopLeftRadius: 22, borderTopRightRadius: 22, overflow: 'hidden' }}>
+                <Image source={{ uri: item.imageUrl }} style={{ width: 170, height: 110, resizeMode: 'cover' }} />
+                <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 36, backgroundColor: 'rgba(0,98,65,0.13)' }} />
+              </View>
+              <Text style={{ fontSize: 16, fontWeight: '700', color: '#222', marginTop: 14, marginBottom: 2, textAlign: 'center', letterSpacing: -0.5 }} numberOfLines={1}>{item.name}</Text>
+              <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#006241', marginTop: 2, textAlign: 'center' }}>{item.price}</Text>
+            </TouchableOpacity>
+          )}
+        />
+      </View>
+    </ScrollView>
+  );
+}
+
 // 하단 탭 네비게이터 (베트남→한국)
 function VnKrTabs() {
   const insets = useSafeAreaInsets();
