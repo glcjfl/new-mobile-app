@@ -1,0 +1,35 @@
+# XAMPP MySQL 데이터베이스 설정
+# backend 폴더에 .env 파일을 생성하고 다음 내용을 복사하세요:
+
+# 서버 설정
+NODE_ENV=development
+PORT=3000
+
+# 데이터베이스 설정 (XAMPP MySQL)
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=
+DB_NAME=hyunjieolma
+DB_PORT=3306
+
+# JWT 설정
+JWT_SECRET=hyunjieolma_secret_key_2024
+JWT_EXPIRES_IN=7d
+
+# CORS 설정
+ALLOWED_ORIGINS=http://localhost:3000,http://localhost:19006,http://172.30.1.67:3000
+
+# API 키 설정
+EXCHANGE_RATE_API_KEY=your_exchangerate_api_key
+
+# 쿠팡 파트너스 API 설정
+COUPANG_ACCESS_KEY=your_coupang_access_key
+COUPANG_SECRET_KEY=your_coupang_secret_key
+COUPANG_PARTNER_ID=your_coupang_partner_id
+
+# 파일 업로드 설정
+MAX_FILE_SIZE=5242880
+UPLOAD_PATH=./uploads
+
+# 로깅 설정
+LOG_LEVEL=info 

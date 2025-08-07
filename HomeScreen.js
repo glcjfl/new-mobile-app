@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { StyleSheet, Text, View, ScrollView, TouchableOpacity, Linking, Dimensions, Animated, Easing } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, Linking, Dimensions, Animated, Easing } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { FontAwesome5 } from '@expo/vector-icons';
 
@@ -88,6 +88,10 @@ const ActionButtons = ({ navigation }) => (
         <Text style={styles.actionButtonText}>이건 꼭 사가!</Text>
         <Text style={styles.actionButtonSubText}>한국에서 베트남으로</Text>
     </TouchableOpacity>
+    <TouchableOpacity style={[styles.actionButton, styles.exchangeButton]} onPress={() => navigation.navigate('환율계산기')}>
+        <FontAwesome5 name="calculator" size={24} color={Colors.white} />
+        <Text style={styles.actionButtonText}>실시간 환율 계산기</Text>
+    </TouchableOpacity>
   </View>
 );
 
@@ -113,31 +117,32 @@ const Footer = () => (
 // Main HomeScreen Component
 export default function HomeScreen({ navigation }) {
   return (
-    <ScrollView style={styles.scrollView}>
+    <View style={styles.container}>
         <HeroSection />
         <ActionButtons navigation={navigation} />
         <CommunityBanner />
         <Footer />
-    </ScrollView>
+    </View>
   );
 }
 
 // Styles
-const { width } = Dimensions.get('window');
+const { width, height } = Dimensions.get('window');
 
 const styles = StyleSheet.create({
-  scrollView: {
+  container: {
     flex: 1,
     backgroundColor: Colors.starbucksCream,
+    justifyContent: 'space-between',
   },
   // Hero Section
   heroContainerWrapper: {
-    height: 250, // Fixed height for the hero section, adjust as needed
-    overflow: 'hidden', // Hide the overflowing gradient
-    position: 'relative', // Needed for absolute positioning of text content
+    height: height * 0.3, // 화면 높이의 30%
+    overflow: 'hidden',
+    position: 'relative',
   },
   animatedGradient: {
-    width: width * 4, // 400% width
+    width: width * 4,
     height: '100%',
     position: 'absolute',
     top: 0,
@@ -151,40 +156,38 @@ const styles = StyleSheet.create({
     bottom: 0,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 25,
+    paddingHorizontal: 20,
   },
   heroTitle: {
     color: Colors.white,
-    fontSize: 26,
+    fontSize: 24,
     fontWeight: 'bold',
     textAlign: 'center',
-    marginBottom: 15,
-    lineHeight: 34,
+    marginBottom: 10,
   },
   heroSubtitle: {
     color: Colors.white,
-    fontSize: 16,
+    fontSize: 14,
     textAlign: 'center',
     opacity: 0.9,
-    lineHeight: 22,
   },
 
   // Action Buttons
   actionButtonsContainer: {
-    padding: 25,
-    backgroundColor: Colors.starbucksCream,
+    paddingHorizontal: 20,
+    paddingTop: 20,
   },
   actionButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 20,
+    padding: 15,
     borderRadius: 15,
-    marginBottom: 15,
+    marginBottom: 10,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 8,
-    elevation: 6,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 5,
+    elevation: 4,
   },
   buyButton: {
     backgroundColor: Colors.starbucksGreen,
@@ -192,15 +195,18 @@ const styles = StyleSheet.create({
   sellButton: {
     backgroundColor: Colors.starbucksGold,
   },
+  exchangeButton: {
+    backgroundColor: '#cba258',
+  },
   actionButtonText: {
     color: Colors.white,
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: 'bold',
     marginLeft: 15,
   },
   actionButtonSubText: {
       color: Colors.white,
-      fontSize: 14,
+      fontSize: 12,
       marginLeft: 'auto',
       opacity: 0.8,
   },
@@ -210,42 +216,42 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 20,
-    margin: 25,
+    padding: 15,
+    marginHorizontal: 20,
     borderRadius: 15,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 5,
-    elevation: 4,
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 3,
+    elevation: 2,
   },
   communityTextContainer: {
       flex: 1,
       marginLeft: 15,
   },
   communityTitle: {
-      fontSize: 16,
+      fontSize: 14,
       fontWeight: 'bold',
       color: Colors.black,
   },
   communitySubtitle: {
-      fontSize: 14,
+      fontSize: 12,
       color: Colors.gray,
       marginTop: 2,
   },
   communityButton: {
-      fontSize: 14,
+      fontSize: 12,
       fontWeight: 'bold',
       color: Colors.starbucksGreen,
   },
 
   // Footer
   footer: {
-    padding: 25,
+    padding: 15,
     alignItems: 'center',
   },
   footerText: {
     color: Colors.gray,
-    fontSize: 12,
+    fontSize: 10,
   },
 });

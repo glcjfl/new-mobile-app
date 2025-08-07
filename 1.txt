@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>현지얼마? - 카테고리 페이지</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 기본 폰트 및 레이아웃을 위한 사용자 정의 스타일 */
+        body {
+            font-family: 'Pretendard', sans-serif;
+        }
+        /* 스크롤바 숨기기 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        /* 하단 네비게이션 활성 스타일 */
+        .nav-active {
+            color: #00A25D;
+        }
+        .nav-inactive {
+            color: #6b7280; /* gray-500 */
+        }
+    </style>
+</head>
+<body class="bg-gray-200 flex justify-center items-center min-h-screen">
+
+    <!-- 모바일 화면 시뮬레이션 컨테이너 -->
+    <div class="w-full max-w-sm h-[800px] bg-white shadow-2xl rounded-2xl overflow-hidden flex flex-col relative">
+
+        <!-- 1. 상단 헤더 (메인 페이지 스타일) -->
+        <header class="bg-[#00A25D] text-white p-4 flex justify-between items-center shadow-md z-10 flex-shrink-0">
+            <h1 class="text-xl font-bold">현지얼마?</h1>
+            <div class="flex items-center bg-green-900/50 rounded-full text-sm">
+                <button id="btn-vn-kr" class="px-4 py-1.5 rounded-full">베트남→한국</button>
+                <button id="btn-kr-vn" class="px-4 py-1.5 rounded-full bg-white text-[#00A25D] font-semibold">한국→베트남</button>
+            </div>
+        </header>
+
+        <!-- 2. 검색창 -->
+        <div class="p-3 bg-white border-b border-gray-200 flex-shrink-0">
+            <div class="relative">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                    <i class="fas fa-search"></i>
+                </span>
+                <input type="text" placeholder="어떤 상품을 찾으시나요?" class="w-full bg-gray-100 border-none rounded-full py-2.5 pl-10 pr-4 focus:ring-2 focus:ring-[#00A25D] focus:outline-none transition">
+            </div>
+        </div>
+
+        <!-- 2. 메인 콘텐츠 (스크롤 가능) -->
+        <main class="flex-grow overflow-y-auto bg-white no-scrollbar">
+            
+            <!-- 상단 이미지 배너 -->
+            <div class="h-48 relative">
+                <img src="https://placehold.co/400x250/D9A97E/FFFFFF?text=베트남+공예" class="w-full h-full object-cover">
+                <div class="absolute top-4 right-4 w-24 h-24 bg-white/50 backdrop-blur-sm rounded-full overflow-hidden border-2 border-white">
+                    <img src="https://placehold.co/100x100/A26D55/FFFFFF?text=아오자이" class="w-full h-full object-cover">
+                </div>
+            </div>
+
+            <!-- 카테고리 설명 -->
+            <div class="p-4">
+                <div class="flex justify-between items-start">
+                    <h2 class="text-2xl font-extrabold text-gray-800">베트남 전통 공예품</h2>
+                    <button class="text-gray-500 text-xl"><i class="fas fa-share-alt"></i></button>
+                </div>
+                <p class="text-gray-600 mt-2">
+                    베트남 장인의 손길이 닿은 아름다운 전통 공예품을 만나보세요. 아오자이, 라탄백, 도자기 등 베트남의 멋과 문화를 담은 특별한 상품들을 준비했어요.
+                </p>
+            </div>
+
+            <!-- 태그 필터 (스와이프 가능) -->
+            <div class="px-4 pb-3 border-b">
+                <div class="flex overflow-x-auto space-x-2 no-scrollbar">
+                    <button class="px-4 py-1.5 text-sm font-semibold text-white bg-orange-500 rounded-full flex-shrink-0">전체</button>
+                    <button class="px-4 py-1.5 text-sm font-semibold text-gray-700 bg-gray-100 rounded-full flex-shrink-0">아오자이</button>
+                    <button class="px-4 py-1.5 text-sm font-semibold text-gray-700 bg-gray-100 rounded-full flex-shrink-0">라탄 제품</button>
+                    <button class="px-4 py-1.5 text-sm font-semibold text-gray-700 bg-gray-100 rounded-full flex-shrink-0">도자기</button>
+                    <button class="px-4 py-1.5 text-sm font-semibold text-gray-700 bg-gray-100 rounded-full flex-shrink-0">수공예품</button>
+                    <button class="px-4 py-1.5 text-sm font-semibold text-gray-700 bg-gray-100 rounded-full flex-shrink-0">기념품</button>
+                </div>
+            </div>
+
+            <!-- 정렬 필터 -->
+            <div class="p-4 flex justify-between items-center text-sm text-gray-600">
+                <p>128개 작품</p>
+                <div class="flex items-center space-x-4">
+                    <button><i class="fas fa-filter mr-1"></i>필터</button>
+                    <button class="font-bold text-gray-800"><i class="fas fa-sort-amount-down mr-1"></i>추천순</button>
+                </div>
+            </div>
+
+            <!-- 상품 목록 그리드 -->
+            <div class="grid grid-cols-2 gap-px bg-gray-200">
+                <!-- 상품 카드 1 -->
+                <div class="bg-white p-2">
+                    <img src="https://placehold.co/300x300/D2B48C/333?text=라탄백" alt="라탄백" class="w-full h-40 object-cover rounded-md">
+                    <div class="pt-2">
+                        <h3 class="font-semibold text-gray-800 truncate">수제 라탄 라운드백</h3>
+                        <p class="text-base font-bold text-gray-900 mt-1">28,000원</p>
+                    </div>
+                </div>
+                 <!-- 상품 카드 2 -->
+                <div class="bg-white p-2">
+                    <img src="https://placehold.co/300x300/FFB6C1/333?text=아오자이" alt="아오자이" class="w-full h-40 object-cover rounded-md">
+                     <div class="pt-2">
+                        <h3 class="font-semibold text-gray-800 truncate">전통 문양 실크 아오자이</h3>
+                        <p class="text-base font-bold text-gray-900 mt-1">75,000원</p>
+                    </div>
+                </div>
+                 <!-- 상품 카드 3 -->
+                <div class="bg-white p-2">
+                    <img src="https://placehold.co/300x300/87CEEB/333?text=도자기" alt="도자기" class="w-full h-40 object-cover rounded-md">
+                     <div class="pt-2">
+                        <h3 class="font-semibold text-gray-800 truncate">밧짱 도자기 찻잔 세트</h3>
+                        <p class="text-base font-bold text-gray-900 mt-1">32,000원</p>
+                    </div>
+                </div>
+                 <!-- 상품 카드 4 -->
+                <div class="bg-white p-2">
+                    <img src="https://placehold.co/300x300/F0E68C/333?text=논" alt="논" class="w-full h-40 object-cover rounded-md">
+                     <div class="pt-2">
+                        <h3 class="font-semibold text-gray-800 truncate">베트남 논(Non) 미니어처</h3>
+                        <p class="text-base font-bold text-gray-900 mt-1">9,500원</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 3. 하단 네비게이션 바 (메인 페이지 스타일) -->
+        <footer class="bg-white border-t-2 border-gray-100 p-3 flex justify-around items-center flex-shrink-0 z-10">
+            <a href="#" id="nav-all" class="nav-item flex flex-col items-center text-sm font-semibold transition-colors w-24 nav-active">
+                <i class="fas fa-th-large text-2xl mb-1"></i>
+                <span>전체상품</span>
+            </a>
+            <a href="#" id="nav-travel" class="nav-item flex flex-col items-center text-sm font-semibold transition-colors w-24 nav-inactive hover:text-[#00A25D]">
+                <i class="fas fa-suitcase-rolling text-2xl mb-1"></i>
+                <span>여행준비물</span>
+            </a>
+            <a href="#" id="nav-gift" class="nav-item flex flex-col items-center text-sm font-semibold transition-colors w-24 nav-inactive hover:text-[#00A25D]">
+                <i class="fas fa-gift text-2xl mb-1"></i>
+                <span>선물추천</span>
+            </a>
+        </footer>
+    </div>
+
+    <script>
+        // 상단 버튼 토글 기능
+        const btnVnKr = document.getElementById('btn-vn-kr');
+        const btnKrVn = document.getElementById('btn-kr-vn');
+
+        function setTopActive(activeBtn, inactiveBtn) {
+            activeBtn.classList.add('bg-white', 'text-[#00A25D]', 'font-semibold');
+            activeBtn.classList.remove('text-white');
+            inactiveBtn.classList.remove('bg-white', 'text-[#00A25D]', 'font-semibold');
+            inactiveBtn.classList.add('text-white');
+        }
+
+        btnVnKr.addEventListener('click', () => {
+            setTopActive(btnVnKr, btnKrVn);
+        });
+
+        btnKrVn.addEventListener('click', () => {
+            setTopActive(btnKrVn, btnVnKr);
+        });
+
+        // 하단 네비게이션 토글 기능
+        const navItems = document.querySelectorAll('.nav-item');
+
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault(); // 링크 기본 동작 방지
+
+                // 모든 아이템 비활성화
+                navItems.forEach(nav => {
+                    nav.classList.remove('nav-active');
+                    nav.classList.add('nav-inactive');
+                });
+
+                // 클릭된 아이템 활성화
+                item.classList.add('nav-active');
+                item.classList.remove('nav-inactive');
+            });
+        });
+    </script>
+
+</body>
+</html>
+

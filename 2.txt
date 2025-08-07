@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>현지얼마? - 아이디어스 스타일</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 기본 폰트 및 레이아웃을 위한 사용자 정의 스타일 */
+        body {
+            font-family: 'Pretendard', sans-serif;
+        }
+        /* 스크롤바 숨기기 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        /* 하단 네비게이션 활성 스타일 */
+        .nav-active {
+            color: #00A25D;
+        }
+        .nav-inactive {
+            color: #6b7280; /* gray-500 */
+        }
+    </style>
+</head>
+<body class="bg-gray-200 flex justify-center items-center min-h-screen">
+
+    <!-- 모바일 화면 시뮬레이션 컨테이너 -->
+    <div class="w-full max-w-sm h-[800px] bg-white shadow-2xl rounded-2xl overflow-hidden flex flex-col relative">
+
+        <!-- 1. 상단 헤더 -->
+        <header class="bg-[#00A25D] text-white p-4 flex justify-between items-center shadow-md z-10 flex-shrink-0">
+            <h1 class="text-xl font-bold">현지얼마?</h1>
+            <div class="flex items-center bg-green-900/50 rounded-full text-sm">
+                <button id="btn-vn-kr" class="px-4 py-1.5 rounded-full">베트남→한국</button>
+                <button id="btn-kr-vn" class="px-4 py-1.5 rounded-full bg-white text-[#00A25D] font-semibold">한국→베트남</button>
+            </div>
+        </header>
+
+        <!-- 2. 검색창 -->
+        <div class="p-3 bg-white border-b border-gray-200 flex-shrink-0">
+            <div class="relative">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                    <i class="fas fa-search"></i>
+                </span>
+                <input type="text" placeholder="어떤 상품을 찾으시나요?" class="w-full bg-gray-100 border-none rounded-full py-2.5 pl-10 pr-4 focus:ring-2 focus:ring-[#00A25D] focus:outline-none transition">
+            </div>
+        </div>
+
+        <!-- 3. 메인 콘텐츠 (스크롤 가능) -->
+        <main class="flex-grow overflow-y-auto bg-gray-50 p-4 no-scrollbar">
+            
+            <!-- 영역 1: 여행준비 필수품 -->
+            <div>
+                <h2 class="text-2xl font-extrabold text-gray-800 mb-2">베트남 여행준비 필수품 🇻🇳</h2>
+                <p class="text-gray-500 mb-6">미리 준비해서 내상없는 여행하세요!</p>
+                <!-- 좌우 스와이프 상품 목록 -->
+                <div class="flex overflow-x-auto space-x-4 pb-4 no-scrollbar">
+                    <!-- 상품 카드 -->
+                    <div class="w-40 flex-shrink-0 bg-white rounded-lg shadow-md overflow-hidden group">
+                        <img src="https://placehold.co/300x300/E2F0CB/87A96B?text=선크림" alt="선크림" class="w-full h-32 object-cover">
+                        <div class="p-3">
+                            <h3 class="font-semibold text-gray-800 truncate">강력 자외선 차단 선크림</h3>
+                            <p class="text-lg font-bold text-red-600 mt-2">12,000원</p>
+                        </div>
+                    </div>
+                    <div class="w-40 flex-shrink-0 bg-white rounded-lg shadow-md overflow-hidden group">
+                        <img src="https://placehold.co/300x300/D4E2D4/4F6F52?text=모기기피제" alt="모기기피제" class="w-full h-32 object-cover">
+                        <div class="p-3">
+                            <h3 class="font-semibold text-gray-800 truncate">휴대용 모기기피제</h3>
+                            <p class="text-lg font-bold text-red-600 mt-2">8,500원</p>
+                        </div>
+                    </div>
+                    <div class="w-40 flex-shrink-0 bg-white rounded-lg shadow-md overflow-hidden group">
+                        <img src="https://placehold.co/300x300/C3E2C2/5E8C61?text=여행용+멀티탭" alt="여행용 멀티탭" class="w-full h-32 object-cover">
+                        <div class="p-3">
+                            <h3 class="font-semibold text-gray-800 truncate">여행용 만능 멀티탭</h3>
+                            <p class="text-lg font-bold text-red-600 mt-2">15,000원</p>
+                        </div>
+                    </div>
+                    <div class="w-40 flex-shrink-0 bg-white rounded-lg shadow-md overflow-hidden group">
+                        <img src="https://placehold.co/300x300/F0EBE3/7D7463?text=목베개" alt="목베개" class="w-full h-32 object-cover">
+                        <div class="p-3">
+                            <h3 class="font-semibold text-gray-800 truncate">푹신한 메모리폼 목베개</h3>
+                            <p class="text-lg font-bold text-red-600 mt-2">18,000원</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 영역 2: 선물 추천 -->
+            <div class="mt-8">
+                <h2 class="text-2xl font-extrabold text-gray-800 mb-2">고마운 분이나 연인을 위한 선물 💝</h2>
+                <p class="text-gray-500 mb-6">베트남 갈때 생각나는 분을 위한 선물 꼭 챙겨가세요</p>
+                <!-- 좌우 스와이프 상품 목록 -->
+                <div class="flex overflow-x-auto space-x-4 pb-4 no-scrollbar">
+                    <!-- 상품 카드 -->
+                    <div class="w-40 flex-shrink-0 bg-white rounded-lg shadow-md overflow-hidden group">
+                        <img src="https://placehold.co/300x300/EAD9D5/5C4B51?text=수제+가죽지갑" alt="수제 가죽지갑" class="w-full h-32 object-cover">
+                        <div class="p-3">
+                            <h3 class="font-semibold text-gray-800 truncate">천연 소가죽 수제 지갑</h3>
+                            <p class="text-lg font-bold text-red-600 mt-2">35,000원</p>
+                        </div>
+                    </div>
+                    <div class="w-40 flex-shrink-0 bg-white rounded-lg shadow-md overflow-hidden group">
+                        <img src="https://placehold.co/300x300/FAD2E1/9D8189?text=마카롱+세트" alt="마카롱 세트" class="w-full h-32 object-cover">
+                        <div class="p-3">
+                            <h3 class="font-semibold text-gray-800 truncate">12가지맛 마카롱 세트</h3>
+                            <p class="text-lg font-bold text-red-600 mt-2">22,000원</p>
+                        </div>
+                    </div>
+                    <div class="w-40 flex-shrink-0 bg-white rounded-lg shadow-md overflow-hidden group">
+                        <img src="https://placehold.co/300x300/D1E8E2/4A6C6F?text=디퓨저" alt="디퓨저" class="w-full h-32 object-cover">
+                        <div class="p-3">
+                            <h3 class="font-semibold text-gray-800 truncate">숲속향 천연 디퓨저</h3>
+                            <p class="text-lg font-bold text-red-600 mt-2">25,000원</p>
+                        </div>
+                    </div>
+                    <div class="w-40 flex-shrink-0 bg-white rounded-lg shadow-md overflow-hidden group">
+                        <img src="https://placehold.co/300x300/FFF2CC/D6B85A?text=핸드크림" alt="핸드크림" class="w-full h-32 object-cover">
+                        <div class="p-3">
+                            <h3 class="font-semibold text-gray-800 truncate">보습가득 핸드크림 세트</h3>
+                            <p class="text-lg font-bold text-red-600 mt-2">19,900원</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- 4. 하단 네비게이션 바 -->
+        <footer class="bg-white border-t-2 border-gray-100 p-3 flex justify-around items-center flex-shrink-0 z-10">
+            <a href="#" id="nav-all" class="nav-item flex flex-col items-center text-sm font-semibold transition-colors w-24 nav-active">
+                <i class="fas fa-th-large text-2xl mb-1"></i>
+                <span>전체상품</span>
+            </a>
+            <a href="#" id="nav-travel" class="nav-item flex flex-col items-center text-sm font-semibold transition-colors w-24 nav-inactive hover:text-[#00A25D]">
+                <i class="fas fa-suitcase-rolling text-2xl mb-1"></i>
+                <span>여행준비물</span>
+            </a>
+            <a href="#" id="nav-gift" class="nav-item flex flex-col items-center text-sm font-semibold transition-colors w-24 nav-inactive hover:text-[#00A25D]">
+                <i class="fas fa-gift text-2xl mb-1"></i>
+                <span>선물추천</span>
+            </a>
+        </footer>
+    </div>
+
+    <script>
+        // 상단 버튼 토글 기능
+        const btnVnKr = document.getElementById('btn-vn-kr');
+        const btnKrVn = document.getElementById('btn-kr-vn');
+
+        function setTopActive(activeBtn, inactiveBtn) {
+            activeBtn.classList.add('bg-white', 'text-[#00A25D]', 'font-semibold');
+            activeBtn.classList.remove('text-white');
+            inactiveBtn.classList.remove('bg-white', 'text-[#00A25D]', 'font-semibold');
+            inactiveBtn.classList.add('text-white');
+        }
+
+        btnVnKr.addEventListener('click', () => {
+            setTopActive(btnVnKr, btnKrVn);
+        });
+
+        btnKrVn.addEventListener('click', () => {
+            setTopActive(btnKrVn, btnVnKr);
+        });
+
+        // 하단 네비게이션 토글 기능
+        const navItems = document.querySelectorAll('.nav-item');
+
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault(); // 링크 기본 동작 방지
+
+                // 모든 아이템 비활성화
+                navItems.forEach(nav => {
+                    nav.classList.remove('nav-active');
+                    nav.classList.add('nav-inactive');
+                });
+
+                // 클릭된 아이템 활성화
+                item.classList.add('nav-active');
+                item.classList.remove('nav-inactive');
+            });
+        });
+    </script>
+
+</body>
+</html>
+
